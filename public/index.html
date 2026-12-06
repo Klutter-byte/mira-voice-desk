@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#191a20" />
+  <meta name="description" content="Mira is a multilingual hospital front-desk assistant for routine outpatient administration." />
+  <title>Mira — Hospital Front Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation" aria-hidden="true" inert>
+      <div class="sidebar-topline">
+        <a class="brand" href="#home" aria-label="Mira home" data-go="home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-name">mira<span class="brand-dot">.</span></span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">MH</div>
+        <div class="workspace-meta"><strong>Mira Community Hospital</strong><span>Hospital demo workspace</span></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home" aria-current="page"><span class="nav-icon">◉</span> Home</button>
+        <button class="nav-item" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="calls"><span class="nav-icon">◷</span> Call history</button>
+        <button class="nav-item" data-view="bookings"><span class="nav-icon">▦</span> Bookings <span class="nav-count" id="booking-nav-count">0</span></button>
+        <button class="nav-item" data-view="callbacks"><span class="nav-icon">↗</span> Human follow-ups <span class="nav-count" id="callback-nav-count">0</span></button>
+        <button class="nav-item" data-view="about"><span class="nav-icon">✳</span> About Mira</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-support">
+        <div class="support-orb">?</div>
+        <div><strong>Building something?</strong><span>Read the setup guide</span></div>
+        <a href="/README.md" target="_blank" rel="noreferrer" aria-label="Open setup guide">↗</a>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">M</div>
+        <div class="user-meta"><strong>Hospital admin</strong><span>Demo account</span></div>
+        <span class="more">···</span>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-leading">
+          <button class="menu-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Home</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="system-status"><span class="status-dot" id="system-dot"></span><span id="system-status-text">Checking voice service</span></div>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☾</span><span id="theme-toggle-label">Dark mode</span></button>
+          <div class="topbar-divider"></div>
+          <a class="help-button" href="/README.md" target="_blank" rel="noreferrer">Setup guide <span>↗</span></a>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="home-voice-space">
+          <div class="home-voice-toolbar">
+            <div class="assistant-presence"><span class="live-presence-dot"></span><span>HOSPITAL VOICE FRONT DESK</span></div>
+            <button class="transcript-toggle" id="toggle-transcript" type="button" aria-expanded="false" aria-controls="transcript-drawer">
+              Live transcript <span class="transcript-toggle-arrow">↗</span>
+            </button>
+          </div>
+
+          <div class="voice-stage" id="voice-stage">
+            <div class="voice-rings" id="voice-rings">
+              <div class="voice-core">
+                <span class="brand-mark large"><span></span><span></span><span></span></span>
+              </div>
+            </div>
+            <div class="voice-state" id="voice-state">Ready when you are</div>
+            <div class="voice-hint" id="voice-hint">Ask about routine outpatient appointments, hospital departments, or administrative information.</div>
+            <button class="start-call-button" id="start-call-button"><span class="mic-glyph">♩</span><span>Start voice conversation</span></button>
+            <button class="end-call-button hidden" id="end-call-button"><span>■</span> End conversation</button>
+          </div>
+
+          <div class="home-voice-footer">
+            <span><span class="secure-glyph">◈</span> Demo only · no patient details · transcript saved only after consent</span>
+            <span id="model-footer">Gemini Live</span>
+          </div>
+        </div>
+
+        <aside class="panel transcript-drawer" id="transcript-drawer" aria-hidden="true" hidden>
+          <div class="panel-header">
+            <div><div class="eyebrow">LIVE TRANSCRIPT</div><h2>Conversation</h2></div>
+            <div class="transcript-actions">
+              <span class="transcript-indicator" id="transcript-indicator">Waiting</span>
+              <button class="drawer-close" id="close-transcript" type="button" aria-label="Close transcript">×</button>
+            </div>
+          </div>
+          <p class="transcript-note">Live captions update as speech is recognised. Final transcript lines are grouped by speaker turn.</p>
+          <div class="transcript-list" id="transcript-list" aria-live="polite" aria-relevant="additions text">
+            <div class="transcript-empty" id="transcript-empty">
+              <div class="empty-wave">〰</div>
+              <strong>Your conversation will appear here</strong>
+              <p>Open this panel during a call to follow along. Transcription depends on speech recognition and may occasionally need correction.</p>
+            </div>
+          </div>
+          <div class="transcript-bottom"><span>Transcript preview</span><span>Voice is the interface <span class="sparkle">✳</span></span></div>
+        </aside>
+      </section>
+
+      <section class="view" id="view-overview">
+        <div class="overview-wrap">
+          <div class="subpage-heading overview-heading">
+            <div>
+              <div class="eyebrow">WORKSPACE SUMMARY</div>
+              <h1>Overview</h1>
+              <p>A quick look at the administrative calls and outpatient appointments handled for this hospital demo.</p>
+            </div>
+            <div class="date-pill"><span class="calendar-glyph">▦</span><span id="overview-date">Today</span></div>
+          </div>
+          <div class="metrics-grid overview-metrics">
+            <article class="metric-card"><div class="metric-top"><span>Calls handled</span><span class="metric-icon violet">◉</span></div><div class="metric-value" id="metric-calls">0</div><div class="metric-foot"><span class="tiny-dot"></span> Since launch</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Outpatient appointments booked</span><span class="metric-icon amber">▦</span></div><div class="metric-value" id="metric-bookings">0</div><div class="metric-foot">Confirmed by callers</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Human follow-ups</span><span class="metric-icon blue">↗</span></div><div class="metric-value" id="metric-callbacks">0</div><div class="metric-foot">Waiting for your team</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-bookings">
+        <div class="subpage-heading"><div><div class="eyebrow">OUTPATIENT SCHEDULE</div><h1>Patient appointments</h1><p>Routine outpatient appointments confirmed through Mira.</p></div><div class="page-tag">HOSPITAL DEMO</div></div>
+        <section class="panel table-panel"><div class="panel-header"><div><h2>All outpatient appointments</h2><p class="small-muted">New appointments appear here after the caller confirms the department, date, and time.</p></div><button class="refresh-button" id="refresh-bookings">↻ Refresh</button></div><div id="all-bookings" class="table-wrap"><div class="empty-inline">Loading bookings…</div></div></section>
+      </section>
+
+      <section class="view" id="view-calls">
+        <div class="subpage-heading"><div><div class="eyebrow">VOICE ACTIVITY</div><h1>Call history</h1><p>Recent browser demos and phone conversations handled by Mira.</p></div><div class="page-tag">CALL LOG</div></div>
+        <section class="panel table-panel"><div class="panel-header"><div><h2>Recent front-desk calls</h2><p class="small-muted">Transcripts are stored locally in this demo after consent. Do not use real patient or clinical information.</p></div><button class="refresh-button" id="refresh-calls">↻ Refresh</button></div><div id="all-calls" class="table-wrap"><div class="empty-inline">Loading calls…</div></div></section>
+      </section>
+
+      <section class="view" id="view-callbacks">
+        <div class="subpage-heading"><div><div class="eyebrow">HOSPITAL STAFF HANDOFF</div><h1>Human follow-ups</h1><p>Administrative requests Mira has left for hospital staff.</p></div><div class="page-tag">TEAM ACTION</div></div>
+        <section class="panel table-panel"><div class="panel-header"><div><h2>Staff follow-up requests</h2><p class="small-muted">Only broad administrative categories are stored. Your team owns the follow-up.</p></div><button class="refresh-button" id="refresh-callbacks">↻ Refresh</button></div><div id="all-callbacks" class="table-wrap"><div class="empty-inline">Loading follow-ups…</div></div></section>
+      </section>
+
+      <section class="view" id="view-about">
+        <div class="subpage-heading"><div><div class="eyebrow">THE HOSPITAL VOICE FRONT DESK</div><h1>About Mira</h1><p>A multilingual assistant for routine hospital administration, not clinical care.</p></div><div class="page-tag">VOICE IS THE INTERFACE</div></div>
+        <section class="about-hero panel">
+          <div class="about-mark"><span class="brand-mark large"><span></span><span></span><span></span></span></div>
+          <div><div class="eyebrow">BUILT FOR ACCESSIBLE ADMINISTRATION</div><h2>A hospital front desk, in the caller’s language.</h2><p>Mira helps callers with routine outpatient appointment administration and configured hospital information. It can check department availability, book after verbal confirmation, find a booking using its reference and matching phone number, and route administrative requests to staff.</p></div>
+        </section>
+
+        <section class="panel hospital-profile-panel">
+          <div class="hospital-profile-heading"><div><div class="eyebrow">DEMO HOSPITAL CONFIGURATION</div><h2>Mira Community Hospital</h2><p>This is fictional sample data, not a real hospital location or published schedule.</p></div><span class="demo-pill">DEMO ONLY</span></div>
+          <div class="hospital-profile-grid">
+            <div class="hospital-profile-item"><span>Outpatient hours</span><strong>Monday–Saturday · 8:00 AM–5:00 PM</strong><small>Closed Sundays in this demo</small></div>
+            <div class="hospital-profile-item"><span>Visiting hours</span><strong>Not configured</strong><small>Mira offers a staff follow-up</small></div>
+            <div class="hospital-profile-item"><span>Hospital address</span><strong>Demo address</strong><small>Replace before any deployment</small></div>
+          </div>
+          <div class="department-list"><span>Departments in this demo</span><div class="department-chips"><span>General Medicine</span><span>Cardiology</span><span>Pediatrics</span><span>Orthopedics</span><span>Dermatology</span><span>ENT</span><span>Obstetrics &amp; Gynecology</span><span>Ophthalmology</span><span>Dental</span></div></div>
+        </section>
+
+        <div class="about-stats-grid">
+          <article class="about-stat panel"><div class="about-stat-value">79</div><div class="about-stat-label">documented language and regional entries</div><p>Listed in the current Gemini Live language tables, with regional variants counted separately.</p></article>
+          <article class="about-stat panel"><div class="about-stat-value">10</div><div class="about-stat-label">top total-speaker languages targeted first</div><p>English, Mandarin Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian, and Urdu.</p></article>
+          <article class="about-stat panel"><div class="about-stat-value">0</div><div class="about-stat-label">language menus</div><p>Callers do not need to choose a language first. Mira follows the language they speak.</p></article>
+        </div>
+
+        <div class="about-columns">
+          <section class="panel about-card language-panel">
+            <div class="panel-header compact"><div><div class="eyebrow">LANGUAGE COVERAGE</div><h2>Speak the way you speak</h2></div><span class="coverage-tag">MULTILINGUAL</span></div>
+            <p class="small-muted">The voice model can automatically recognise and respond in supported languages. No language menu is required, and callers can switch languages mid-conversation.</p>
+            <h3 class="about-subheading">Top ten by total speakers</h3>
+            <div class="language-chips">
+              <span class="language-chip">English · India / US</span><span class="language-chip">中文 · Mandarin</span><span class="language-chip">हिन्दी · India</span><span class="language-chip">Español · US</span><span class="language-chip">العربية · Egyptian</span><span class="language-chip">Français · France</span><span class="language-chip">বাংলা · Bangladesh</span><span class="language-chip">Português · Brazil</span><span class="language-chip">Bahasa Indonesia</span><span class="language-chip">اردو · Urdu</span>
+            </div>
+            <h3 class="about-subheading extra-heading">Additional Indian languages listed</h3>
+            <div class="language-chips">
+              <span class="language-chip">മലയാളം · Malayalam</span><span class="language-chip">தமிழ் · Tamil</span><span class="language-chip">తెలుగు · Telugu</span><span class="language-chip">ಕನ್ನಡ · Kannada</span><span class="language-chip">मराठी · Marathi</span><span class="language-chip">ગુજરાતી · Gujarati</span><span class="language-chip">ਪੰਜਾਬੀ · Punjabi</span><span class="language-chip">ଓଡ଼ିଆ · Odia</span><span class="language-chip">नेपाली · Nepali</span>
+            </div>
+            <p class="language-footnote">The figure is 79 provider-documented language and regional entries, not a guarantee of equal accuracy across them. Arabic is specifically listed as Egyptian Arabic; this should not be presented as universal Arabic dialect coverage. Native-speaker testing is required before launch in each market. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice" target="_blank" rel="noreferrer">See the model's current language list ↗</a></p>
+          </section>
+
+          <section class="panel about-card capability-panel">
+            <div class="eyebrow">WHAT MIRA CAN DO</div><h2>From conversation to completion</h2>
+            <div class="capability-row"><span class="cap-icon">▦</span><div><strong>Book a routine outpatient appointment</strong><span>Check availability by configured department, read back the details, and book only after the patient confirms.</span></div></div>
+            <div class="capability-row"><span class="cap-icon">⌕</span><div><strong>Find an existing appointment</strong><span>Require both the booking reference and matching contact phone number.</span></div></div>
+            <div class="capability-row"><span class="cap-icon">↺</span><div><strong>Prepare an appointment cancellation</strong><span>Read the appointment back and cancel only after explicit confirmation.</span></div></div>
+            <div class="capability-row"><span class="cap-icon">♧</span><div><strong>Route an administrative request</strong><span>Store a broad request category for hospital staff without retaining clinical details.</span></div></div>
+            <div class="capability-row"><span class="cap-icon">◉</span><div><strong>Answer configured hospital questions</strong><span>Use only the demo’s configured departments, outpatient hours, and location information.</span></div></div>
+          </section>
+        </div>
+
+        <section class="panel about-note-panel hospital-safety-panel"><div class="eyebrow">IMPORTANT — ADMINISTRATION ONLY</div><h2>Mira is not a medical or emergency service.</h2><p>Mira cannot diagnose, assess symptoms, provide treatment or medication advice, interpret test results, or decide how urgent a condition is. For a medical emergency, contact your local emergency number now or go to the nearest emergency department. For non-emergency clinical questions, speak with an appropriate hospital clinician.</p><p class="privacy-note">This prototype is not approved for real patient data or clinical deployment. It has no electronic health record, laboratory, prescription, insurance, billing, admission, or clinician-schedule integration. Complete privacy, security, clinical-safety, and local legal reviews before any real-world hospital pilot.</p></section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

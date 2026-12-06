@@ -1,0 +1,25 @@
+{
+  "name": "mira-voice-desk",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "A multilingual, administrative-only hospital front desk demo with an edge-to-edge voice home and graphite/purple appearance.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.2.0",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "twilio": "^5.10.0",
+    "ws": "^8.18.3"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true
+  }
+}
